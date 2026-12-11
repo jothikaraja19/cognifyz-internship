@@ -1,0 +1,211 @@
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f8f9fc;
+    color: #333;
+}
+
+/* Navigation */
+.navbar {
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    margin-left: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffc107 !important;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 550px;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600')
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero-content {
+    animation: fadeIn 1.5s ease;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.hero .btn {
+    padding: 12px 30px;
+    transition: transform 0.3s ease;
+}
+
+.hero .btn:hover {
+    transform: scale(1.08);
+}
+
+/* Section Titles */
+.section-title {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #183153;
+}
+
+/* Destination Cards */
+.destination-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    height: 100%;
+}
+
+.destination-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.destination-card img {
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.destination-card:hover img {
+    transform: scale(1.06);
+}
+
+.destination-card .card-body {
+    padding: 22px;
+}
+
+.destination-card .card-title {
+    color: #183153;
+    font-weight: 700;
+}
+
+/* About Section */
+.about-section {
+    background-color: #eaf1fa;
+}
+
+.about-section h2 {
+    font-weight: 700;
+    color: #183153;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+    color: #555;
+}
+
+/* Contact Section */
+.contact-box {
+    max-width: 600px;
+    margin: 30px auto 0;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+.contact-box .form-control {
+    padding: 12px;
+}
+
+.contact-box .form-control:focus {
+    border-color: #5267d9;
+    box-shadow: 0 0 5px rgba(82, 103, 217, 0.3);
+}
+
+/* Footer */
+footer {
+    background-color: #18283f;
+    color: white;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .navbar-brand {
+        font-size: 21px;
+    }
+
+    .nav-link {
+        margin-left: 0;
+    }
+
+    .destination-card img {
+        height: 210px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .contact-box {
+        padding: 20px;
+    }
+}
