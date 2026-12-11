@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 - Registration Form</title>
+</head>
+
+<body style="font-family: Arial; background-color: #f2f4f8; padding: 30px;">
+
+    <div style="max-width: 450px; margin: auto; background: white; padding: 25px; border-radius: 12px;">
+
+        <h1 style="text-align: center; color: #333;">User Registration</h1>
+        <p style="text-align: center; color: gray;">Please enter your details</p>
+
+        <form action="/submit" method="POST" onsubmit="return validateForm()">
+
+            <label>Full Name:</label><br>
+            <input type="text" id="name" name="name"
+                placeholder="Enter your name" required
+                style="width: 100%; padding: 10px; margin: 8px 0 15px; box-sizing: border-box;">
+
+            <label>Email:</label><br>
+            <input type="email" id="email" name="email"
+                placeholder="Enter your email" required
+                style="width: 100%; padding: 10px; margin: 8px 0 15px; box-sizing: border-box;">
+
+            <label>Age:</label><br>
+            <input type="number" id="age" name="age"
+                placeholder="Enter your age" min="1" required
+                style="width: 100%; padding: 10px; margin: 8px 0 15px; box-sizing: border-box;">
+
+            <label>Password:</label><br>
+            <input type="password" id="password" name="password"
+                placeholder="Minimum 8 characters" required
+                style="width: 100%; padding: 10px; margin: 8px 0 15px; box-sizing: border-box;">
+
+            <label>Confirm Password:</label><br>
+            <input type="password" id="confirmPassword" name="confirmPassword"
+                placeholder="Re-enter password" required
+                style="width: 100%; padding: 10px; margin: 8px 0 20px; box-sizing: border-box;">
+
+            <button type="submit"
+                style="width: 100%; padding: 12px; background: #5267d9; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                Register
+            </button>
+
+        </form>
+
+        <% if (message) { %>
+            <p style="text-align: center; color: green;"><%= message %></p>
+        <% } %>
+
+    </div>
+
+    <script>
+        function validateForm() {
+            const name = document.getElementById("name").value.trim();
+            const age = Number(document.getElementById("age").value);
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (name.length < 2) {
+                alert("Please enter a valid name.");
+                return false;
+            }
+
+            if (!Number.isInteger(age) || age < 1) {
+                alert("Please enter a valid age.");
+                return false;
+            }
+
+            if (password.length < 8) {
+                alert("Password must contain at least 8 characters.");
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>
